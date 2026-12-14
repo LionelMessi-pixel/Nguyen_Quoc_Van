@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Cá Nhân | Nguyễn Quốc Văn - Lớp 12C1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            plum: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              200: '#fbcfe8',
+              600: '#db2777',
+              700: '#be185d',
+              800: '#9d174d',
+              900: '#831843',
+            },
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+            },
+          },
+          boxShadow: {
+            card: '0 10px 25px -5px rgba(157, 23, 77, 0.08), 0 8px 10px -6px rgba(2, 132, 199, 0.08)',
+            cardHover: '0 22px 38px -10px rgba(157, 23, 77, 0.16), 0 12px 18px -8px rgba(2, 132, 199, 0.14)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Hiệu ứng thẻ hình ảnh dạng card với chú thích bên dưới và chuyển động khi rê chuột */
+    .photo-card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 1px solid rgba(157, 23, 77, 0.12);
+      box-shadow: 0 10px 25px -5px rgba(157, 23, 77, 0.08), 0 6px 12px -6px rgba(2, 132, 199, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      cursor: pointer;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(2, 132, 199, 0.45);
+      box-shadow: 0 22px 38px -10px rgba(157, 23, 77, 0.18), 0 12px 18px -8px rgba(2, 132, 199, 0.16);
+    }
+
+    .photo-card .media-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fce7f3 0%, #ffffff 50%, #e0f2fe 100%);
+    }
+
+    .photo-card .media-box svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-card:hover .media-box svg {
+      transform: scale(1.05);
+    }
+
+    .photo-card .zoom-badge {
+      position: absolute;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(157, 23, 77, 0.88);
+      backdrop-filter: blur(6px);
+      opacity: 0.92;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .photo-card:hover .zoom-badge {
+      transform: scale(1.05);
+      background: #0284c7;
+    }
+
+    .section-divider {
+      width: 4.5rem;
+      height: 0.28rem;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #9d174d 0%, #be185d 45%, #0284c7 100%);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-plum-100 selection:text-plum-800">
+
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-plum-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#trang-chu" class="flex items-center gap-2.5 font-extrabold text-base sm:text-lg tracking-tight">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-plum-800 to-ocean-600 text-white shadow">
+            QV
+          </span>
+          <span class="text-plum-800">Nguyễn Quốc Văn</span>
+          <span class="hidden sm:inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-ocean-100 text-ocean-700">
+            12C1
+          </span>
+        </a>
+
+        <!-- Menu máy tính -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+          <a href="#trang-chu" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-plum-50 hover:text-plum-800 transition">Trang chủ</a>
+          <a href="#gioi-thieu" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-plum-50 hover:text-plum-800 transition">Giới thiệu</a>
+          <a href="#hoc-van" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-plum-50 hover:text-plum-800 transition">Học vấn</a>
+          <a href="#thanh-tich" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-plum-50 hover:text-plum-800 transition">Thành tích</a>
+          <a href="#ky-nang" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-plum-50 hover:text-plum-800 transition">Kỹ năng</a>
+          <a href="#du-an" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-plum-50 hover:text-plum-800 transition">Dự án</a>
+          <a href="#muc-tieu" class="px-3 py-2 rounded-lg text-slate-700 hover:bg-plum-50 hover:text-plum-800 transition">Mục tiêu</a>
+          <a href="#viec-lam" class="px-3 py-2 rounded-lg bg-plum-800 text-white hover:bg-plum-700 transition ml-1">Việc làm</a>
+        </nav>
+
+        <!-- Nút mở menu trên điện thoại -->
+        <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng"
+          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-plum-800 bg-plum-50 hover:bg-plum-100 transition">
+          <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu thả xuống trên điện thoại -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-plum-100 px-4 py-3 space-y-1 text-sm font-semibold">
+      <a href="#trang-chu" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-700 hover:bg-plum-50 hover:text-plum-800">1. Trang chủ</a>
+      <a href="#gioi-thieu" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-700 hover:bg-plum-50 hover:text-plum-800">2. Giới thiệu bản thân</a>
+      <a href="#hoc-van" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-700 hover:bg-plum-50 hover:text-plum-800">3. Học vấn</a>
+      <a href="#thanh-tich" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-700 hover:bg-plum-50 hover:text-plum-800">4. Thành tích</a>
+      <a href="#ky-nang" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-700 hover:bg-plum-50 hover:text-plum-800">5. Kỹ năng</a>
+      <a href="#du-an" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-700 hover:bg-plum-50 hover:text-plum-800">6. Dự án cá nhân</a>
+      <a href="#muc-tieu" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-700 hover:bg-plum-50 hover:text-plum-800">7. Mục tiêu tương lai</a>
+      <a href="#viec-lam" class="mobile-nav-link block px-3 py-2.5 rounded-xl bg-plum-800 text-white text-center">8. Tìm kiếm việc làm</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. TRANG CHỦ -->
+    <section id="trang-chu" class="relative overflow-hidden bg-gradient-to-br from-plum-100/75 via-white to-ocean-100/80 py-12 sm:py-16 lg:py-20 border-b border-plum-100/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+            <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-1.5 rounded-full bg-white border border-plum-200 text-plum-800 text-xs sm:text-sm font-semibold shadow-sm">
+              <i class="fa-solid fa-sparkles text-ocean-600"></i>
+              <span>Học sinh Lớp 12C1</span>
+              <span class="text-slate-300">•</span>
+              <span class="text-ocean-700">Portfolio Cá Nhân</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Nguyễn Quốc Văn
+              <span class="block mt-1.5 text-xl sm:text-3xl font-bold bg-gradient-to-r from-plum-800 via-plum-700 to-ocean-600 bg-clip-text text-transparent">
+                Học sinh 12C1 • Yêu công nghệ &amp; Khát vọng vươn xa
+              </span>
+            </h1>
+
+            <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Chào mừng bạn ghé thăm hồ sơ năng lực cá nhân của tôi. Trang web lưu giữ hành trình học tập tại lớp 12C1,
+              các kỹ năng đang trau dồi, sản phẩm thực hành, mục tiêu tương lai (chinh phục đại học, học bổng và khám phá London)
+              cũng như định hướng nghề nghiệp rõ ràng.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <a href="#gioi-thieu" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-plum-800 hover:bg-plum-700 text-white font-semibold text-sm shadow-md transition">
+                <i class="fa-solid fa-user-graduate"></i>
+                <span>Tìm hiểu về tôi</span>
+              </a>
+              <a href="#du-an" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-ocean-600 hover:bg-ocean-700 text-white font-semibold text-sm shadow-md transition">
+                <i class="fa-solid fa-folder-open"></i>
+                <span>Xem dự án &amp; sản phẩm</span>
+              </a>
+              <a href="#viec-lam" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-ocean-50 text-ocean-700 border border-ocean-200 font-semibold text-sm transition">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Định hướng việc làm</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Khung ảnh đại diện cá nhân nổi bật -->
+          <div class="lg:col-span-5">
+            <figure class="photo-card max-w-sm sm:max-w-md mx-auto p-3 sm:p-4 bg-white" data-svg-key="avatar" data-file="avatar.jpg"
+              data-caption="Ảnh đại diện cá nhân — Nguyễn Quốc Văn (Lớp 12C1) • Tệp: avatar.jpg"
+              onclick="openLightboxByKey('avatar')">
+              <div class="media-box aspect-[4/4.3] rounded-2xl">
+                <div class="svg-slot w-full h-full" data-svg-key="avatar"></div>
+                <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Phóng to</span>
+              </div>
+              <figcaption class="pt-4 pb-1 px-2 text-center">
+                <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-plum-100 text-plum-800 mb-1">
+                  avatar.jpg
+                </span>
+                <p class="font-bold text-slate-900 text-base">Nguyễn Quốc Văn — Lớp 12C1</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Chủ động, ham học hỏi &amp; trách nhiệm trong học tập</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GIỚI THIỆU BẢN THÂN -->
+    <section id="gioi-thieu" class="py-14 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-plum-800 bg-plum-100 px-3 py-1 rounded-full">Mục 02 • Giới thiệu</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Giới Thiệu Bản Thân</h2>
+          <div class="section-divider mt-3"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">
+            Tôi là Nguyễn Quốc Văn, học sinh lớp 12C1. Tôi yêu thích việc tìm hiểu kiến thức mới, rèn luyện kỹ năng tin học – ngoại ngữ
+            và giữ tinh thần tích cực khi làm việc cùng thầy cô, bạn bè.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Chân dung -->
+          <figure class="photo-card flex flex-col" data-svg-key="chan-dung" data-file="chan-dung.jpg"
+            data-caption="Ảnh chân dung Nguyễn Quốc Văn — Tác phong nghiêm túc, thân thiện • Tệp: chan-dung.jpg"
+            onclick="openLightboxByKey('chan-dung')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="chan-dung"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 flex flex-col justify-between bg-white">
+              <div>
+                <span class="text-xs font-bold text-plum-800 bg-plum-50 border border-plum-200 px-2.5 py-0.5 rounded-full">chan-dung.jpg</span>
+                <h3 class="font-bold text-lg text-slate-900 mt-2.5">Chân Dung Cá Nhân</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Luôn giữ thái độ cầu tiến, lắng nghe góp ý và nỗ lực hoàn thiện bản thân qua từng ngày trên ghế nhà trường.
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Sở thích Công nghệ -->
+          <figure class="photo-card flex flex-col" data-svg-key="so-thich-cong-nghe" data-file="so-thich-cong-nghe.jpg"
+            data-caption="Sở thích Công nghệ & Lập trình — Khám phá giao diện web, công cụ số và giải quyết vấn đề • Tệp: so-thich-cong-nghe.jpg"
+            onclick="openLightboxByKey('so-thich-cong-nghe')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="so-thich-cong-nghe"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 flex flex-col justify-between bg-white">
+              <div>
+                <span class="text-xs font-bold text-ocean-700 bg-ocean-50 border border-ocean-200 px-2.5 py-0.5 rounded-full">so-thich-cong-nghe.jpg</span>
+                <h3 class="font-bold text-lg text-slate-900 mt-2.5">Sở Thích: Công Nghệ &amp; Web</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Thích tự tay dựng trang web, thử nghiệm bố cục, màu sắc và tìm hiểu cách các ứng dụng số hoạt động.
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Sở thích Đọc sách & Khám phá -->
+          <figure class="photo-card flex flex-col" data-svg-key="so-thich-doc-sach" data-file="so-thich-doc-sach.jpg"
+            data-caption="Sở thích Đọc sách & Khám phá — Ghi chép ý hay, mở rộng vốn từ và góc nhìn cuộc sống • Tệp: so-thich-doc-sach.jpg"
+            onclick="openLightboxByKey('so-thich-doc-sach')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="so-thich-doc-sach"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 flex flex-col justify-between bg-white">
+              <div>
+                <span class="text-xs font-bold text-plum-800 bg-plum-50 border border-plum-200 px-2.5 py-0.5 rounded-full">so-thich-doc-sach.jpg</span>
+                <h3 class="font-bold text-lg text-slate-900 mt-2.5">Sở Thích: Đọc Sách &amp; Khám Phá</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Yêu thích đọc sách kỹ năng, tài liệu khoa học và tìm hiểu văn hóa các vùng đất mới để nuôi dưỡng ý tưởng.
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HỌC VẤN -->
+    <section id="hoc-van" class="py-14 sm:py-20 bg-gradient-to-b from-ocean-50/60 to-plum-50/45 border-y border-plum-100/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-ocean-700 bg-ocean-100 px-3 py-1 rounded-full">Mục 03 • Học vấn</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Học Vấn &amp; Môi Trường Học Tập</h2>
+            <div class="section-divider mt-3"></div>
+            <p class="text-slate-600 mt-4 text-sm sm:text-base">
+              Quá trình học tập tại bậc THPT cùng tập thể lớp 12C1, duy trì thói quen đọc sách vở, ôn tập có kế hoạch và giữ góc học tập ngăn nắp.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-ocean-200 text-ocean-800 text-xs sm:text-sm font-semibold shadow-sm self-start">
+            <i class="fa-solid fa-school text-plum-800"></i>
+            <span>Khối 12 • Lớp 12C1</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Trường học -->
+          <figure class="photo-card flex flex-col" data-svg-key="truong-hoc" data-file="truong-hoc.jpg"
+            data-caption="Trường học — Nơi học tập, rèn luyện và gắn bó cùng tập thể Lớp 12C1 • Tệp: truong-hoc.jpg"
+            onclick="openLightboxByKey('truong-hoc')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="truong-hoc"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 bg-white">
+              <span class="text-xs font-bold text-ocean-700 bg-ocean-50 border border-ocean-200 px-2.5 py-0.5 rounded-full">truong-hoc.jpg</span>
+              <h3 class="font-bold text-lg text-slate-900 mt-2.5">Trường Học &amp; Lớp 12C1</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Môi trường học đường thân thiện giúp tôi phát triển nền tảng kiến thức, kỷ luật và tinh thần gắn kết tập thể.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Sách vở -->
+          <figure class="photo-card flex flex-col" data-svg-key="sach-vo" data-file="sach-vo.jpg"
+            data-caption="Sách vở & Tài liệu ôn tập — Hệ thống hóa kiến thức trọng tâm năm lớp 12 • Tệp: sach-vo.jpg"
+            onclick="openLightboxByKey('sach-vo')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="sach-vo"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 bg-white">
+              <span class="text-xs font-bold text-plum-800 bg-plum-50 border border-plum-200 px-2.5 py-0.5 rounded-full">sach-vo.jpg</span>
+              <h3 class="font-bold text-lg text-slate-900 mt-2.5">Sách Vở &amp; Tài Liệu</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Tập trung tóm tắt công thức, luyện đề theo chuyên đề và ghi chép rõ ràng để dễ tra cứu trước kỳ thi.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Góc học tập -->
+          <figure class="photo-card flex flex-col" data-svg-key="hoc-tap" data-file="hoc-tap.jpg"
+            data-caption="Góc học tập — Không gian tự học yên tĩnh, khoa học cho việc ôn bài và làm dự án • Tệp: hoc-tap.jpg"
+            onclick="openLightboxByKey('hoc-tap')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="hoc-tap"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 bg-white">
+              <span class="text-xs font-bold text-ocean-700 bg-ocean-50 border border-ocean-200 px-2.5 py-0.5 rounded-full">hoc-tap.jpg</span>
+              <h3 class="font-bold text-lg text-slate-900 mt-2.5">Góc Học Tập Cá Nhân</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Bố trí bàn học gọn gàng, đủ ánh sáng giúp duy trì sự tập trung khi tự học và thực hành tin học.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THÀNH TÍCH -->
+    <section id="thanh-tich" class="py-14 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-plum-800 bg-plum-100 px-3 py-1 rounded-full">Mục 04 • Thành tích</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Thư Viện Thành Tích &amp; Hoạt Động</h2>
+            <div class="section-divider mt-3"></div>
+            <p class="text-slate-600 mt-4 text-sm sm:text-base">
+              Khung trưng bày lưu giữ giấy khen, giấy chứng nhận và hình ảnh hoạt động thực tế của bản thân — trung thực, rõ ràng và không thêm thắt thành tích giả.
+            </p>
+          </div>
+
+          <!-- Bộ lọc thư viện ảnh -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Lọc thư viện thành tích">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-plum-800 text-white shadow transition">
+              Tất cả
+            </button>
+            <button type="button" data-filter="giay-khen" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-plum-50 text-plum-800 hover:bg-plum-100 transition">
+              Giấy khen
+            </button>
+            <button type="button" data-filter="chung-nhan" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ocean-50 text-ocean-700 hover:bg-ocean-100 transition">
+              Chứng nhận
+            </button>
+            <button type="button" data-filter="hoat-dong" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Hoạt động thực tế
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Giấy khen -->
+          <figure class="photo-card achievement-card flex flex-col" data-category="giay-khen" data-svg-key="giay-khen-1" data-file="giay-khen-1.jpg"
+            data-caption="Khung trưng bày Giấy khen — Lưu giữ các giấy khen thực tế đạt được trong quá trình học tập • Tệp: giay-khen-1.jpg"
+            onclick="openLightboxByKey('giay-khen-1')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="giay-khen-1"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 bg-white">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-plum-800 bg-plum-100 px-2.5 py-0.5 rounded-full">Giấy khen</span>
+                <span class="text-xs font-mono text-slate-400">giay-khen-1.jpg</span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 mt-2.5">Giấy Khen Học Tập</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Khung ảnh dành để cập nhật chính xác ảnh chụp các giấy khen học tập, rèn luyện thực tế của Nguyễn Quốc Văn.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Chứng nhận -->
+          <figure class="photo-card achievement-card flex flex-col" data-category="chung-nhan" data-svg-key="chung-nhan-1" data-file="chung-nhan-1.jpg"
+            data-caption="Khung trưng bày Chứng nhận — Ghi nhận các khóa học, buổi tập huấn hoặc chương trình tham gia thực tế • Tệp: chung-nhan-1.jpg"
+            onclick="openLightboxByKey('chung-nhan-1')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="chung-nhan-1"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 bg-white">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-ocean-700 bg-ocean-100 px-2.5 py-0.5 rounded-full">Chứng nhận</span>
+                <span class="text-xs font-mono text-slate-400">chung-nhan-1.jpg</span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 mt-2.5">Giấy Chứng Nhận</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Nơi trưng bày ảnh chụp các chứng nhận tham gia khóa học kỹ năng, chuyên đề hoặc hoạt động có xác nhận thực tế.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Hoạt động thực tế -->
+          <figure class="photo-card achievement-card flex flex-col" data-category="hoat-dong" data-svg-key="hoat-dong-1" data-file="hoat-dong-1.jpg"
+            data-caption="Hoạt động thực tế — Tham gia sinh hoạt tập thể, phong trào trường lớp và công việc chung của Lớp 12C1 • Tệp: hoat-dong-1.jpg"
+            onclick="openLightboxByKey('hoat-dong-1')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="hoat-dong-1"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 bg-white">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-plum-800 bg-plum-50 border border-plum-200 px-2.5 py-0.5 rounded-full">Hoạt động thực tế</span>
+                <span class="text-xs font-mono text-slate-400">hoat-dong-1.jpg</span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-900 mt-2.5">Hoạt Động Thực Tế Lớp 12C1</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Lưu giữ khoảnh khắc tham gia hoạt động tập thể, hỗ trợ bạn bè và các chương trình thực tế tại trường.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KỸ NĂNG -->
+    <section id="ky-nang" class="py-14 sm:py-20 bg-gradient-to-br from-plum-50/60 via-white to-ocean-50/70 border-y border-plum-100/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-ocean-700 bg-ocean-100 px-3 py-1 rounded-full">Mục 05 • Kỹ năng</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Kỹ Năng Nổi Bật &amp; Đang Rèn Luyện</h2>
+          <div class="section-divider mt-3"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">
+            Kết hợp nền tảng ngoại ngữ, tin học ứng dụng cùng kỹ năng giao tiếp và làm việc nhóm để phục vụ tốt cho học tập lẫn công việc.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Ngoại ngữ -->
+          <figure class="photo-card flex flex-col" data-svg-key="ky-nang-ngoai-ngu" data-file="ky-nang-ngoai-ngu.jpg"
+            data-caption="Kỹ năng Ngoại ngữ — Đọc hiểu tài liệu tiếng Anh, mở rộng từ vựng và luyện giao tiếp cơ bản • Tệp: ky-nang-ngoai-ngu.jpg"
+            onclick="openLightboxByKey('ky-nang-ngoai-ngu')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="ky-nang-ngoai-ngu"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+              <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">ky-nang-ngoai-ngu.jpg</span>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Ngoại Ngữ</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Đọc tài liệu tiếng Anh cơ bản, tra cứu thuật ngữ học tập và luyện phản xạ giao tiếp hằng ngày.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Tin học -->
+          <figure class="photo-card flex flex-col" data-svg-key="ky-nang-tin-hoc" data-file="ky-nang-tin-hoc.jpg"
+            data-caption="Kỹ năng Tin học — Soạn thảo văn bản, bảng tính, thuyết trình và làm quen thiết kế web cơ bản • Tệp: ky-nang-tin-hoc.jpg"
+            onclick="openLightboxByKey('ky-nang-tin-hoc')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="ky-nang-tin-hoc"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+              <span class="text-[11px] font-bold text-plum-800 bg-plum-50 px-2 py-0.5 rounded-full">ky-nang-tin-hoc.jpg</span>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Tin Học</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Sử dụng công cụ tin học văn phòng, trình chiếu gọn gàng và thực hành HTML, CSS, JavaScript.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Giao tiếp -->
+          <figure class="photo-card flex flex-col" data-svg-key="ky-nang-giao-tiep" data-file="ky-nang-giao-tiep.jpg"
+            data-caption="Kỹ năng Giao tiếp — Trình bày ý tưởng mạch lạc, lắng nghe chủ động và trao đổi cởi mở • Tệp: ky-nang-giao-tiep.jpg"
+            onclick="openLightboxByKey('ky-nang-giao-tiep')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="ky-nang-giao-tiep"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+              <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">ky-nang-giao-tiep.jpg</span>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Giao Tiếp</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Diễn đạt ý rõ ràng, giữ thái độ lịch sự khi trao đổi với thầy cô, bạn học và đối tác.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Làm việc nhóm -->
+          <figure class="photo-card flex flex-col" data-svg-key="ky-nang-lam-viec-nhom" data-file="ky-nang-lam-viec-nhom.jpg"
+            data-caption="Kỹ năng Làm việc nhóm — Chia sẻ nhiệm vụ, tôn trọng ý kiến chung và phối hợp hoàn thành mục tiêu • Tệp: ky-nang-lam-viec-nhom.jpg"
+            onclick="openLightboxByKey('ky-nang-lam-viec-nhom')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="ky-nang-lam-viec-nhom"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+              <span class="text-[11px] font-bold text-plum-800 bg-plum-50 px-2 py-0.5 rounded-full">ky-nang-lam-viec-nhom.jpg</span>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Làm Việc Nhóm</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Phối hợp nhịp nhàng khi làm bài tập nhóm, phân công đúng hạn và hỗ trợ đồng đội cùng tiến bộ.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DỰ ÁN CÁ NHÂN -->
+    <section id="du-an" class="py-14 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-plum-800 bg-plum-100 px-3 py-1 rounded-full">Mục 06 • Dự án cá nhân</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Sản Phẩm, Bài Tập Lớn &amp; Dự Án</h2>
+          <div class="section-divider mt-3"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">
+            Tổng hợp các dự án và sản phẩm học tập thực tế: website portfolio cá nhân, bài tập lớn môn học và ấn phẩm sáng tạo.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Dự án website -->
+          <figure class="photo-card flex flex-col" data-svg-key="du-an" data-file="du-an.jpg"
+            data-caption="Dự án Website Portfolio Cá Nhân — Thiết kế giao diện Rose/Plum – Xanh biển – Trắng responsive đa thiết bị • Tệp: du-an.jpg"
+            onclick="openLightboxByKey('du-an')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="du-an"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 flex flex-col justify-between bg-white">
+              <div>
+                <span class="text-xs font-bold text-plum-800 bg-plum-100 px-2.5 py-0.5 rounded-full">du-an.jpg</span>
+                <h3 class="font-bold text-lg text-slate-900 mt-2.5">Website Portfolio Cá Nhân</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Xây dựng trang giới thiệu bản thân hoàn chỉnh với bố cục thẻ card, bộ lọc thành tích và khung xem ảnh phóng to.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-plum-50 text-plum-800">HTML5</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-ocean-50 text-ocean-700">Tailwind CSS</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">JavaScript</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Bài tập lớn -->
+          <figure class="photo-card flex flex-col" data-svg-key="bai-tap-lon" data-file="bai-tap-lon.jpg"
+            data-caption="Bài tập lớn & Báo cáo chuyên đề — Tổng hợp thông tin, phân tích số liệu và trình bày slide trực quan • Tệp: bai-tap-lon.jpg"
+            onclick="openLightboxByKey('bai-tap-lon')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="bai-tap-lon"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 flex flex-col justify-between bg-white">
+              <div>
+                <span class="text-xs font-bold text-ocean-700 bg-ocean-100 px-2.5 py-0.5 rounded-full">bai-tap-lon.jpg</span>
+                <h3 class="font-bold text-lg text-slate-900 mt-2.5">Bài Tập Lớn Môn Học</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Thực hiện chuyên đề và bài tập lớn theo nhóm, trình bày cấu trúc rõ ràng, dẫn nguồn đầy đủ và thuyết trình tự tin.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-ocean-50 text-ocean-700">Nghiên cứu</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-plum-50 text-plum-800">Thuyết trình</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Sản phẩm sáng tạo -->
+          <figure class="photo-card flex flex-col" data-svg-key="san-pham-sang-tao" data-file="san-pham-sang-tao.jpg"
+            data-caption="Sản phẩm sáng tạo — Thiết kế infographic, poster và tài liệu học tập trực quan phục vụ Lớp 12C1 • Tệp: san-pham-sang-tao.jpg"
+            onclick="openLightboxByKey('san-pham-sang-tao')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="san-pham-sang-tao"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-5 flex-1 flex flex-col justify-between bg-white">
+              <div>
+                <span class="text-xs font-bold text-plum-800 bg-plum-100 px-2.5 py-0.5 rounded-full">san-pham-sang-tao.jpg</span>
+                <h3 class="font-bold text-lg text-slate-900 mt-2.5">Sản Phẩm Sáng Tạo</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Thiết kế sơ đồ tư duy, bảng tổng hợp kiến thức và ấn phẩm phục vụ hoạt động học tập của lớp.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-1.5">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-plum-50 text-plum-800">Thiết kế</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-ocean-50 text-ocean-700">Sơ đồ tư duy</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MỤC TIÊU TƯƠNG LAI -->
+    <section id="muc-tieu" class="py-14 sm:py-20 bg-gradient-to-b from-plum-50/60 to-ocean-50/75 border-y border-plum-100/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-plum-800 bg-plum-100 px-3 py-1 rounded-full">Mục 07 • Mục tiêu tương lai</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Mục Tiêu &amp; Khát Vọng Tương Lai</h2>
+          <div class="section-divider mt-3"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">
+            Hướng tới giảng đường đại học, chinh phục các suất học bổng giá trị, nuôi dưỡng ước mơ du lịch – trải nghiệm tại London và xây dựng lộ trình nghề nghiệp vững chắc.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Trường đại học -->
+          <figure class="photo-card flex flex-col" data-svg-key="truong-dai-hoc" data-file="truong-dai-hoc.jpg"
+            data-caption="Mục tiêu Trường Đại học — Đỗ vào môi trường đại học phù hợp để đào sâu chuyên môn • Tệp: truong-dai-hoc.jpg"
+            onclick="openLightboxByKey('truong-dai-hoc')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="truong-dai-hoc"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+              <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">truong-dai-hoc.jpg</span>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Trường Đại Học</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Phấn đấu đạt kết quả tốt trong kỳ thi để bước vào giảng đường đại học với nền tảng kiến thức vững vàng.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Học bổng -->
+          <figure class="photo-card flex flex-col" data-svg-key="hoc-bong" data-file="hoc-bong.jpg"
+            data-caption="Mục tiêu Học bổng — Nỗ lực học tập và rèn luyện để tiếp cận các cơ hội học bổng khuyến khích • Tệp: hoc-bong.jpg"
+            onclick="openLightboxByKey('hoc-bong')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="hoc-bong"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+              <span class="text-[11px] font-bold text-plum-800 bg-plum-50 px-2 py-0.5 rounded-full">hoc-bong.jpg</span>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Học Bổng</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Chủ động tìm hiểu thông tin học bổng, rèn luyện ngoại ngữ và duy trì phong độ học tập đều đặn.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Du lịch London -->
+          <figure class="photo-card flex flex-col" data-svg-key="du-lich-london" data-file="du-lich-london.jpg"
+            data-caption="Du lịch London — Khám phá tháp đồng hồ Big Ben, sông Thames, bảo tàng và nhịp sống London • Tệp: du-lich-london.jpg"
+            onclick="openLightboxByKey('du-lich-london')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="du-lich-london"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+              <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">du-lich-london.jpg</span>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Du Lịch London</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Ước mơ đặt chân đến London để tham quan kiến trúc đặc trưng, trải nghiệm văn hóa và mở mang tầm nhìn.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Định hướng nghề nghiệp -->
+          <figure class="photo-card flex flex-col" data-svg-key="muc-tieu" data-file="muc-tieu.jpg"
+            data-caption="Định hướng nghề nghiệp — Phát triển năng lực chuyên môn, làm việc kỷ luật và tạo giá trị thiết thực • Tệp: muc-tieu.jpg"
+            onclick="openLightboxByKey('muc-tieu')">
+            <div class="media-box aspect-[4/3]">
+              <div class="svg-slot w-full h-full" data-svg-key="muc-tieu"></div>
+              <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+            </div>
+            <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+              <span class="text-[11px] font-bold text-plum-800 bg-plum-50 px-2 py-0.5 rounded-full">muc-tieu.jpg</span>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Định Hướng Nghề Nghiệp</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                Tích lũy kinh nghiệm thực tế từ sớm để từng bước theo đuổi công việc phù hợp với sở trường.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. TÌM KIẾM VIỆC LÀM -->
+    <section id="viec-lam" class="py-14 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-plum-800 bg-plum-100 px-3 py-1 rounded-full">Mục 08 • Tìm kiếm việc làm</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Tìm Kiếm Việc Làm &amp; Kết Nối</h2>
+          <div class="section-divider mt-3"></div>
+          <p class="text-slate-600 mt-4 text-sm sm:text-base">
+            Sẵn sàng học hỏi ở các vị trí thực tập, hỗ trợ dự án, vận hành nội dung số hoặc công việc bán thời gian phù hợp lịch học của học sinh lớp 12C1.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Hai thẻ ảnh minh họa môi trường làm việc & ngành nghề quan tâm -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <figure class="photo-card flex flex-col" data-svg-key="moi-truong-lam-viec" data-file="moi-truong-lam-viec.jpg"
+              data-caption="Môi trường làm việc — Hiện đại, chuyên nghiệp, tôn trọng tinh thần học hỏi và phối hợp • Tệp: moi-truong-lam-viec.jpg"
+              onclick="openLightboxByKey('moi-truong-lam-viec')">
+              <div class="media-box aspect-[4/3]">
+                <div class="svg-slot w-full h-full" data-svg-key="moi-truong-lam-viec"></div>
+                <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+              </div>
+              <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+                <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">moi-truong-lam-viec.jpg</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Môi Trường Làm Việc</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                  Mong muốn làm việc trong tập thể cởi mở, có hướng dẫn rõ ràng và khuyến khích tinh thần cầu tiến.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="photo-card flex flex-col" data-svg-key="nganh-nghe-quan-tam" data-file="nganh-nghe-quan-tam.jpg"
+              data-caption="Ngành nghề quan tâm — Công nghệ thông tin, thiết kế giao diện web, nội dung số & hỗ trợ văn phòng • Tệp: nganh-nghe-quan-tam.jpg"
+              onclick="openLightboxByKey('nganh-nghe-quan-tam')">
+              <div class="media-box aspect-[4/3]">
+                <div class="svg-slot w-full h-full" data-svg-key="nganh-nghe-quan-tam"></div>
+                <span class="zoom-badge"><i class="fa-solid fa-expand"></i> Xem ảnh</span>
+              </div>
+              <figcaption class="p-4 sm:p-5 flex-1 bg-white">
+                <span class="text-[11px] font-bold text-plum-800 bg-plum-50 px-2 py-0.5 rounded-full">nganh-nghe-quan-tam.jpg</span>
+                <h3 class="font-bold text-base sm:text-lg text-slate-900 mt-2">Ngành Nghề Quan Tâm</h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                  Quan tâm đến phát triển web cơ bản, tin học ứng dụng, quản lý nội dung và hỗ trợ dự án.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Form gửi lời mời / trao đổi việc làm -->
+          <div class="lg:col-span-6 bg-gradient-to-br from-plum-50/70 via-white to-ocean-50/70 rounded-3xl p-6 sm:p-8 border border-plum-100 shadow-card">
+            <h3 class="text-xl font-bold text-slate-900">Gửi Thông Tin Cơ Hội / Liên Hệ</h3>
+            <p class="text-sm text-slate-600 mt-1 mb-5">
+              Nếu bạn có cơ hội thực tập, việc làm phù hợp hoặc muốn trao đổi thêm với Nguyễn Quốc Văn (Lớp 12C1), hãy để lại lời nhắn bên dưới.
+            </p>
+
+            <form id="contact-form" class="space-y-4">
+              <div>
+                <label for="sender-name" class="block text-sm font-semibold text-slate-700 mb-1">Họ và tên / Tổ chức</label>
+                <input id="sender-name" type="text" required placeholder="Ví dụ: Trần Minh Anh / Nhóm Dự Án Số"
+                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-plum-700 focus:ring-2 focus:ring-plum-200 outline-none text-sm transition" />
+              </div>
+
+              <div>
+                <label for="sender-email" class="block text-sm font-semibold text-slate-700 mb-1">Email hoặc số điện thoại liên hệ</label>
+                <input id="sender-email" type="text" required placeholder="Ví dụ: lienhe@domain.com"
+                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-ocean-600 focus:ring-2 focus:ring-ocean-200 outline-none text-sm transition" />
+              </div>
+
+              <div>
+                <label for="sender-message" class="block text-sm font-semibold text-slate-700 mb-1">Nội dung trao đổi / Vị trí quan tâm</label>
+                <textarea id="sender-message" rows="4" required placeholder="Chia sẻ thông tin công việc, thời gian làm việc hoặc lời nhắn..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:border-plum-700 focus:ring-2 focus:ring-plum-200 outline-none text-sm transition"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-plum-800 to-ocean-600 hover:from-plum-700 hover:to-ocean-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Gửi lời nhắn</span>
+              </button>
+            </form>
+
+            <!-- Hộp thông báo thay thế alert() -->
+            <div id="form-feedback" class="hidden mt-4 p-4 rounded-2xl bg-ocean-100 border border-ocean-200 text-ocean-800 text-sm font-medium"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chân trang -->
+  <footer class="bg-slate-900 text-slate-300 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-bold text-white text-base">Nguyễn Quốc Văn — Lớp 12C1</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Portfolio cá nhân • Phong cách Rose/Plum – Xanh biển – Trắng</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-medium">
+        <a href="#trang-chu" class="hover:text-plum-200 transition">Trang chủ</a>
+        <a href="#hoc-van" class="hover:text-ocean-200 transition">Học vấn</a>
+        <a href="#thanh-tich" class="hover:text-plum-200 transition">Thành tích</a>
+        <a href="#muc-tieu" class="hover:text-ocean-200 transition">Mục tiêu</a>
+        <a href="#viec-lam" class="hover:text-plum-200 transition">Việc làm</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cửa sổ Lightbox xem phóng to hình ảnh -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center"
+    onclick="closeLightbox()">
+    <div class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-plum-100"
+      onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-plum-800 to-ocean-700 text-white">
+        <span id="lightbox-file-badge" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-white/15">
+          avatar.jpg
+        </span>
+        <button type="button" onclick="closeLightbox()" aria-label="Đóng ảnh phóng to"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div id="lightbox-svg-container" class="w-full aspect-[4/3] bg-slate-50 flex items-center justify-center p-2 sm:p-4"></div>
+      <div class="p-4 sm:p-5 bg-white border-t border-slate-100 text-center">
+        <p id="lightbox-caption" class="text-sm sm:text-base font-semibold text-slate-800"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Kho hình ảnh minh họa vector/SVG nhúng trực tiếp theo từng mục & tên tệp ảnh
+     * để mở lên là thấy ngay hình vẽ rõ nét mà không phụ thuộc tệp ảnh ngoài.
+     */
+    const SVG_ILLUSTRATIONS = {
+      'avatar': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ảnh đại diện Nguyễn Quốc Văn - avatar.jpg">
+          <defs>
+            <linearGradient id="g-avatar-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fce7f3"/>
+              <stop offset="55%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+            <linearGradient id="g-avatar-main" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9d174d"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g-avatar-bg)"/>
+          <circle cx="400" cy="245" r="145" fill="#ffffff" stroke="#9d174d" stroke-opacity="0.22" stroke-width="4"/>
+          <circle cx="400" cy="245" r="126" fill="url(#g-avatar-main)" opacity="0.12"/>
+          <!-- Chân dung học sinh -->
+          <circle cx="400" cy="202" r="54" fill="#9d174d"/>
+          <path d="M352 186 Q400 132 448 186 Q430 162 400 162 Q370 162 352 186 Z" fill="#0369a1"/>
+          <path d="M312 345 C312 278, 488 278, 488 345 Z" fill="url(#g-avatar-main)"/>
+          <polygon points="400,295 384,322 400,342 416,322" fill="#ffffff"/>
+          <!-- Nhãn thông tin -->
+          <rect x="210" y="420" width="380" height="96" rx="22" fill="#ffffff" stroke="#0284c7" stroke-opacity="0.25" stroke-width="2"/>
+          <text x="400" y="458" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#9d174d" text-anchor="middle">NGUYỄN QUỐC VĂN • 12C1</text>
+          <text x="400" y="492" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Ảnh Đại Diện Cá Nhân • avatar.jpg</text>
+        </svg>
+      `,
+      'chan-dung': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chân dung Nguyễn Quốc Văn - chan-dung.jpg">
+          <defs>
+            <linearGradient id="g-cd-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fdf2f8"/>
+              <stop offset="100%" stop-color="#e0f2fe"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g-cd-bg)"/>
+          <rect x="150" y="85" width="500" height="330" rx="32" fill="#ffffff" stroke="#be185d" stroke-opacity="0.25" stroke-width="3"/>
+          <circle cx="400" cy="195" r="52" fill="#be185d"/>
+          <path d="M320 355 C320 285, 480 285, 480 355 Z" fill="#0284c7"/>
+          <rect x="368" y="295" width="64" height="16" rx="8" fill="#fce7f3"/>
+          <text x="400" y="468" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Chân Dung Học Sinh 12C1</text>
+          <text x="400" y="502" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Tác phong thân thiện, cầu tiến • chan-dung.jpg</text>
+        </svg>
+      `,
+      'so-thich-cong-nghe': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sở thích công nghệ - so-thich-cong-nghe.jpg">
+          <defs>
+            <linearGradient id="g-tech" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="100%" stop-color="#fce7f3"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g-tech)"/>
+          <rect x="210" y="105" width="380" height="235" rx="22" fill="#0f172a"/>
+          <rect x="232" y="127" width="336" height="185" rx="12" fill="#ffffff"/>
+          <rect x="255" y="152" width="135" height="16" rx="8" fill="#9d174d"/>
+          <rect x="255" y="180" width="210" height="12" rx="6" fill="#0284c7"/>
+          <rect x="255" y="204" width="175" height="12" rx="6" fill="#bae6fd"/>
+          <circle cx="495" cy="238" r="36" fill="#fce7f3" stroke="#9d174d" stroke-width="4"/>
+          <text x="495" y="247" font-family="monospace" font-size="24" font-weight="800" fill="#9d174d" text-anchor="middle">&lt;/&gt;</text>
+          <rect x="175" y="340" width="450" height="20" rx="10" fill="#0284c7"/>
+          <text x="400" y="438" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Sở Thích Công Nghệ &amp; Lập Trình</text>
+          <text x="400" y="472" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Thiết kế giao diện &amp; khám phá công cụ số • so-thich-cong-nghe.jpg</text>
+        </svg>
+      `,
+      'so-thich-doc-sach': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sở thích đọc sách - so-thich-doc-sach.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <path d="M400 140 C330 110, 235 125, 195 160 L195 355 C235 320, 330 305, 400 335 Z" fill="#ffffff" stroke="#9d174d" stroke-width="5"/>
+          <path d="M400 140 C470 110, 565 125, 605 160 L605 355 C565 320, 470 305, 400 335 Z" fill="#ffffff" stroke="#0284c7" stroke-width="5"/>
+          <line x1="400" y1="140" x2="400" y2="335" stroke="#be185d" stroke-width="5"/>
+          <line x1="235" y1="195" x2="365" y2="180" stroke="#9d174d" stroke-width="5" stroke-linecap="round"/>
+          <line x1="235" y1="230" x2="365" y2="215" stroke="#fbcfe8" stroke-width="5" stroke-linecap="round"/>
+          <line x1="435" y1="180" x2="565" y2="195" stroke="#0284c7" stroke-width="5" stroke-linecap="round"/>
+          <line x1="435" y1="215" x2="565" y2="230" stroke="#bae6fd" stroke-width="5" stroke-linecap="round"/>
+          <text x="400" y="438" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Sở Thích Đọc Sách &amp; Nghiên Cứu</text>
+          <text x="400" y="472" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Mở rộng tri thức mỗi ngày • so-thich-doc-sach.jpg</text>
+        </svg>
+      `,
+      'truong-hoc': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trường học - truong-hoc.jpg">
+          <rect width="800" height="600" fill="#f0f9ff"/>
+          <polygon points="400,95 190,205 610,205" fill="#9d174d"/>
+          <rect x="220" y="205" width="360" height="175" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+          <rect x="360" y="275" width="80" height="105" rx="8" fill="#fce7f3" stroke="#9d174d" stroke-width="3"/>
+          <rect x="255" y="238" width="62" height="52" rx="8" fill="#e0f2fe"/>
+          <rect x="483" y="238" width="62" height="52" rx="8" fill="#e0f2fe"/>
+          <rect x="150" y="380" width="500" height="14" rx="7" fill="#0369a1"/>
+          <text x="400" y="452" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Trường Học &amp; Mái Trường 12C1</text>
+          <text x="400" y="486" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Nơi học tập và gắn kết tập thể • truong-hoc.jpg</text>
+        </svg>
+      `,
+      'sach-vo': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sách vở - sach-vo.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <rect x="230" y="130" width="340" height="52" rx="14" fill="#9d174d"/>
+          <rect x="255" y="192" width="315" height="52" rx="14" fill="#0284c7"/>
+          <rect x="220" y="254" width="350" height="52" rx="14" fill="#be185d"/>
+          <rect x="245" y="316" width="325" height="52" rx="14" fill="#0369a1"/>
+          <text x="400" y="164" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">SÁCH GIÁO KHOA &amp; CHUYÊN ĐỀ</text>
+          <text x="412" y="226" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">TÀI LIỆU ÔN THI LỚP 12</text>
+          <text x="400" y="440" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Sách Vở &amp; Tài Liệu Học Tập</text>
+          <text x="400" y="474" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Hệ thống hóa kiến thức rõ ràng • sach-vo.jpg</text>
+        </svg>
+      `,
+      'hoc-tap': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Góc học tập - hoc-tap.jpg">
+          <rect width="800" height="600" fill="#f0f9ff"/>
+          <rect x="170" y="325" width="460" height="22" rx="11" fill="#0369a1"/>
+          <rect x="215" y="347" width="22" height="75" rx="6" fill="#64748b"/>
+          <rect x="563" y="347" width="22" height="75" rx="6" fill="#64748b"/>
+          <!-- Đèn bàn -->
+          <path d="M265 325 L295 210 L365 170" fill="none" stroke="#9d174d" stroke-width="10" stroke-linecap="round"/>
+          <polygon points="345,152 395,182 365,205 330,178" fill="#0284c7"/>
+          <ellipse cx="385" cy="215" rx="45" ry="14" fill="#fce7f3" opacity="0.85"/>
+          <!-- Sổ & bút -->
+          <rect x="425" y="275" width="130" height="50" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+          <text x="400" y="472" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Góc Học Tập Cá Nhân</text>
+          <text x="400" y="506" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Không gian tự học tập trung • hoc-tap.jpg</text>
+        </svg>
+      `,
+      'giay-khen-1': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Giấy khen - giay-khen-1.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <rect x="185" y="95" width="430" height="285" rx="20" fill="#ffffff" stroke="#9d174d" stroke-width="6"/>
+          <rect x="210" y="120" width="380" height="235" rx="14" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="8 6"/>
+          <text x="400" y="172" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#9d174d" text-anchor="middle">GIẤY KHEN</text>
+          <line x1="265" y1="205" x2="535" y2="205" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+          <line x1="295" y1="235" x2="505" y2="235" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="525" cy="300" r="28" fill="#fce7f3" stroke="#9d174d" stroke-width="3"/>
+          <polygon points="525,283 530,295 543,296 533,304 536,317 525,310 514,317 517,304 507,296 520,295" fill="#9d174d"/>
+          <text x="400" y="438" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Khung Trưng Bày Giấy Khen</text>
+          <text x="400" y="472" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Lưu giữ thành tích thực tế • giay-khen-1.jpg</text>
+        </svg>
+      `,
+      'chung-nhan-1': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chứng nhận - chung-nhan-1.jpg">
+          <rect width="800" height="600" fill="#f0f9ff"/>
+          <rect x="185" y="95" width="430" height="285" rx="20" fill="#ffffff" stroke="#0284c7" stroke-width="6"/>
+          <text x="400" y="168" font-family="Inter, sans-serif" font-size="22" font-weight="800" fill="#0369a1" text-anchor="middle">GIẤY CHỨNG NHẬN</text>
+          <line x1="255" y1="202" x2="545" y2="202" stroke="#bae6fd" stroke-width="5" stroke-linecap="round"/>
+          <line x1="285" y1="234" x2="515" y2="234" stroke="#fbcfe8" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="400" cy="302" r="26" fill="#0284c7"/>
+          <path d="M388 302 L397 311 L414 293" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="400" y="438" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Khung Trưng Bày Chứng Nhận</text>
+          <text x="400" y="472" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Ghi nhận khóa học &amp; hoạt động • chung-nhan-1.jpg</text>
+        </svg>
+      `,
+      'hoat-dong-1': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hoạt động thực tế - hoat-dong-1.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <circle cx="280" cy="215" r="38" fill="#9d174d"/>
+          <circle cx="400" cy="195" r="44" fill="#0284c7"/>
+          <circle cx="520" cy="215" r="38" fill="#be185d"/>
+          <path d="M220 345 C220 285, 340 285, 340 345 Z" fill="#9d174d" opacity="0.85"/>
+          <path d="M330 355 C330 275, 470 275, 470 355 Z" fill="#0284c7"/>
+          <path d="M460 345 C460 285, 580 285, 580 345 Z" fill="#be185d" opacity="0.85"/>
+          <text x="400" y="438" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Hoạt Động Thực Tế Tập Thể</text>
+          <text x="400" y="472" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Đồng hành cùng Lớp 12C1 • hoat-dong-1.jpg</text>
+        </svg>
+      `,
+      'ky-nang-ngoai-ngu': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kỹ năng ngoại ngữ - ky-nang-ngoai-ngu.jpg">
+          <rect width="800" height="600" fill="#f0f9ff"/>
+          <circle cx="400" cy="235" r="112" fill="#ffffff" stroke="#0284c7" stroke-width="5"/>
+          <ellipse cx="400" cy="235" rx="58" ry="112" fill="none" stroke="#9d174d" stroke-width="3.5"/>
+          <line x1="288" y1="235" x2="512" y2="235" stroke="#0284c7" stroke-width="3.5"/>
+          <rect x="255" y="105" width="90" height="44" rx="14" fill="#9d174d"/>
+          <text x="300" y="134" font-family="Inter, sans-serif" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">EN / VI</text>
+          <text x="400" y="432" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Kỹ Năng Ngoại Ngữ</text>
+          <text x="400" y="466" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Đọc hiểu &amp; giao tiếp cơ bản • ky-nang-ngoai-ngu.jpg</text>
+        </svg>
+      `,
+      'ky-nang-tin-hoc': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kỹ năng tin học - ky-nang-tin-hoc.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <rect x="225" y="120" width="350" height="225" rx="22" fill="#ffffff" stroke="#9d174d" stroke-width="5"/>
+          <rect x="255" y="155" width="120" height="14" rx="7" fill="#9d174d"/>
+          <rect x="255" y="185" width="240" height="12" rx="6" fill="#0284c7"/>
+          <rect x="255" y="213" width="190" height="12" rx="6" fill="#fbcfe8"/>
+          <rect x="255" y="241" width="220" height="12" rx="6" fill="#bae6fd"/>
+          <text x="400" y="432" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Kỹ Năng Tin Học</text>
+          <text x="400" y="466" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Tin học văn phòng &amp; web cơ bản • ky-nang-tin-hoc.jpg</text>
+        </svg>
+      `,
+      'ky-nang-giao-tiep': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kỹ năng giao tiếp - ky-nang-giao-tiep.jpg">
+          <rect width="800" height="600" fill="#f0f9ff"/>
+          <rect x="180" y="130" width="245" height="125" rx="24" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+          <rect x="375" y="210" width="245" height="125" rx="24" fill="#9d174d"/>
+          <line x1="215" y1="175" x2="385" y2="175" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+          <line x1="215" y1="205" x2="335" y2="205" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+          <line x1="410" y1="255" x2="580" y2="255" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+          <line x1="410" y1="285" x2="530" y2="285" stroke="#fbcfe8" stroke-width="6" stroke-linecap="round"/>
+          <text x="400" y="432" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Kỹ Năng Giao Tiếp</text>
+          <text x="400" y="466" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Trao đổi rõ ràng &amp; lắng nghe • ky-nang-giao-tiep.jpg</text>
+        </svg>
+      `,
+      'ky-nang-lam-viec-nhom': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kỹ năng làm việc nhóm - ky-nang-lam-viec-nhom.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <circle cx="400" cy="235" r="110" fill="none" stroke="#9d174d" stroke-width="4" stroke-dasharray="14 10"/>
+          <circle cx="400" cy="125" r="34" fill="#9d174d"/>
+          <circle cx="495" cy="290" r="34" fill="#0284c7"/>
+          <circle cx="305" cy="290" r="34" fill="#be185d"/>
+          <circle cx="400" cy="235" r="38" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+          <text x="400" y="242" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0369a1" text-anchor="middle">TEAM</text>
+          <text x="400" y="432" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Kỹ Năng Làm Việc Nhóm</text>
+          <text x="400" y="466" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Phối hợp nhịp nhàng &amp; trách nhiệm • ky-nang-lam-viec-nhom.jpg</text>
+        </svg>
+      `,
+      'du-an': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dự án website cá nhân - du-an.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <rect x="175" y="105" width="450" height="275" rx="22" fill="#ffffff" stroke="#9d174d" stroke-width="4"/>
+          <rect x="175" y="105" width="450" height="44" rx="20" fill="#9d174d"/>
+          <circle cx="205" cy="127" r="6" fill="#fce7f3"/>
+          <circle cx="225" cy="127" r="6" fill="#bae6fd"/>
+          <rect x="205" y="172" width="180" height="175" rx="14" fill="#fce7f3"/>
+          <rect x="405" y="172" width="190" height="82" rx="14" fill="#e0f2fe"/>
+          <rect x="405" y="268" width="190" height="79" rx="14" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+          <text x="400" y="442" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Dự Án Website Cá Nhân</text>
+          <text x="400" y="476" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Giao diện hiện đại &amp; responsive • du-an.jpg</text>
+        </svg>
+      `,
+      'bai-tap-lon': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bài tập lớn - bai-tap-lon.jpg">
+          <rect width="800" height="600" fill="#f0f9ff"/>
+          <rect x="220" y="110" width="360" height="265" rx="20" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+          <rect x="255" y="145" width="160" height="16" rx="8" fill="#0369a1"/>
+          <rect x="265" y="265" width="45" height="75" rx="8" fill="#9d174d"/>
+          <rect x="330" y="230" width="45" height="110" rx="8" fill="#0284c7"/>
+          <rect x="395" y="195" width="45" height="145" rx="8" fill="#be185d"/>
+          <rect x="460" y="215" width="45" height="125" rx="8" fill="#0369a1"/>
+          <text x="400" y="442" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Bài Tập Lớn &amp; Chuyên Đề</text>
+          <text x="400" y="476" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Nghiên cứu &amp; tổng hợp trực quan • bai-tap-lon.jpg</text>
+        </svg>
+      `,
+      'san-pham-sang-tao': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sản phẩm sáng tạo - san-pham-sang-tao.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <circle cx="400" cy="215" r="78" fill="#fce7f3" stroke="#9d174d" stroke-width="5"/>
+          <path d="M372 195 C372 172, 428 172, 428 195 C428 214, 412 222, 412 238 L388 238 C388 222, 372 214, 372 195 Z" fill="#0284c7"/>
+          <rect x="386" y="245" width="28" height="12" rx="5" fill="#9d174d"/>
+          <text x="400" y="442" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Sản Phẩm Sáng Tạo</text>
+          <text x="400" y="476" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Ý tưởng &amp; thiết kế phục vụ lớp • san-pham-sang-tao.jpg</text>
+        </svg>
+      `,
+      'truong-dai-hoc': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trường đại học - truong-dai-hoc.jpg">
+          <rect width="800" height="600" fill="#f0f9ff"/>
+          <polygon points="400,125 220,210 400,295 580,210" fill="#0284c7"/>
+          <path d="M295 245 L295 315 C295 348, 505 348, 505 315 L505 245" fill="none" stroke="#9d174d" stroke-width="8" stroke-linecap="round"/>
+          <line x1="555" y1="222" x2="555" y2="320" stroke="#9d174d" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="555" cy="326" r="10" fill="#9d174d"/>
+          <text x="400" y="432" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Giảng Đường Đại Học</text>
+          <text x="400" y="466" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Chinh phục bậc học mới • truong-dai-hoc.jpg</text>
+        </svg>
+      `,
+      'hoc-bong': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Học bổng - hoc-bong.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <circle cx="400" cy="215" r="76" fill="#ffffff" stroke="#9d174d" stroke-width="6"/>
+          <polygon points="400,158 416,192 453,196 425,221 433,258 400,239 367,258 375,221 347,196 384,192" fill="#0284c7"/>
+          <polygon points="365,282 395,295 372,345 345,330" fill="#9d174d"/>
+          <polygon points="435,282 405,295 428,345 455,330" fill="#be185d"/>
+          <text x="400" y="432" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Mục Tiêu Học Bổng</text>
+          <text x="400" y="466" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Nỗ lực học tập &amp; rèn luyện • hoc-bong.jpg</text>
+        </svg>
+      `,
+      'du-lich-london': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Du lịch London - du-lich-london.jpg">
+          <defs>
+            <linearGradient id="g-ldn" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="65%" stop-color="#fce7f3"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#g-ldn)"/>
+          <!-- Tháp đồng hồ phong cách Big Ben -->
+          <rect x="368" y="135" width="64" height="225" rx="6" fill="#ffffff" stroke="#9d174d" stroke-width="3.5"/>
+          <polygon points="362,135 400,82 438,135" fill="#9d174d"/>
+          <circle cx="400" cy="182" r="22" fill="#e0f2fe" stroke="#0369a1" stroke-width="3.5"/>
+          <line x1="400" y1="182" x2="400" y2="168" stroke="#0f172a" stroke-width="3"/>
+          <line x1="400" y1="182" x2="414" y2="182" stroke="#9d174d" stroke-width="3"/>
+          <!-- Sông Thames -->
+          <rect x="0" y="355" width="800" height="45" fill="#0284c7"/>
+          <text x="400" y="448" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Du Lịch &amp; Khám Phá London</text>
+          <text x="400" y="482" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Vương quốc Anh • du-lich-london.jpg</text>
+        </svg>
+      `,
+      'muc-tieu': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Định hướng nghề nghiệp - muc-tieu.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <circle cx="400" cy="230" r="105" fill="#ffffff" stroke="#0284c7" stroke-width="5"/>
+          <circle cx="400" cy="230" r="70" fill="none" stroke="#9d174d" stroke-width="4"/>
+          <circle cx="400" cy="230" r="32" fill="#9d174d"/>
+          <line x1="470" y1="160" x2="410" y2="220" stroke="#0284c7" stroke-width="7" stroke-linecap="round"/>
+          <polygon points="402,228 424,224 406,206" fill="#0284c7"/>
+          <text x="400" y="432" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Định Hướng Nghề Nghiệp</text>
+          <text x="400" y="466" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Lộ trình phát triển bền vững • muc-tieu.jpg</text>
+        </svg>
+      `,
+      'moi-truong-lam-viec': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Môi trường làm việc - moi-truong-lam-viec.jpg">
+          <rect width="800" height="600" fill="#f0f9ff"/>
+          <rect x="190" y="105" width="420" height="270" rx="22" fill="#ffffff" stroke="#0284c7" stroke-width="4"/>
+          <rect x="230" y="145" width="150" height="90" rx="14" fill="#e0f2fe"/>
+          <rect x="415" y="145" width="155" height="90" rx="14" fill="#fce7f3"/>
+          <rect x="230" y="255" width="340" height="82" rx="14" fill="#f8fafc" stroke="#9d174d" stroke-width="2.5"/>
+          <text x="400" y="438" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#0f172a" text-anchor="middle">Môi Trường Làm Việc</text>
+          <text x="400" y="472" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#0369a1" text-anchor="middle">Hiện đại, hợp tác &amp; chuyên nghiệp • moi-truong-lam-viec.jpg</text>
+        </svg>
+      `,
+      'nganh-nghe-quan-tam': `
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ngành nghề quan tâm - nganh-nghe-quan-tam.jpg">
+          <rect width="800" height="600" fill="#fdf2f8"/>
+          <rect x="235" y="165" width="330" height="195" rx="26" fill="#ffffff" stroke="#9d174d" stroke-width="5"/>
+          <path d="M335 165 L335 128 C335 116, 345 108, 357 108 L443 108 C455 108, 465 116, 465 128 L465 165" fill="none" stroke="#0284c7" stroke-width="8"/>
+          <rect x="235" y="232" width="330" height="22" fill="#fce7f3"/>
+          <rect x="372" y="218" width="56" height="48" rx="10" fill="#0284c7"/>
+          <text x="400" y="438" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#1e293b" text-anchor="middle">Ngành Nghề Quan Tâm</text>
+          <text x="400" y="472" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#9d174d" text-anchor="middle">Công nghệ, số hóa &amp; hỗ trợ dự án • nganh-nghe-quan-tam.jpg</text>
+        </svg>
+      `
+    };
+
+    // Chèn toàn bộ ảnh minh họa SVG vào từng khung ảnh khi trang tải xong
+    function renderAllIllustrations() {
+      document.querySelectorAll('.svg-slot').forEach((slot) => {
+        const key = slot.getAttribute('data-svg-key');
+        if (key && SVG_ILLUSTRATIONS[key]) {
+          slot.innerHTML = SVG_ILLUSTRATIONS[key];
+        }
+      });
+    }
+
+    // Điều khiển menu trên điện thoại
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      mobileMenuIcon.classList.toggle('fa-bars', !isHidden);
+      mobileMenuIcon.classList.toggle('fa-xmark', isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.classList.add('fa-bars');
+        mobileMenuIcon.classList.remove('fa-xmark');
+      });
+    });
+
+    // Bộ lọc thư viện thành tích (Mục 4)
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const achievementCards = document.querySelectorAll('.achievement-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-plum-800', 'text-white', 'shadow');
+          if (!b.className.includes('bg-plum-50') && !b.className.includes('bg-ocean-50') && !b.className.includes('bg-slate-100')) {
+            b.classList.add('bg-plum-50', 'text-plum-800');
+          }
+        });
+
+        btn.classList.add('active', 'bg-plum-800', 'text-white', 'shadow');
+
+        achievementCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          const matches = filter === 'all' || category === filter;
+          card.classList.toggle('hidden', !matches);
+        });
+      });
+    });
+
+    // Lightbox phóng to khi bấm vào bất kỳ thẻ ảnh nào
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxSvgContainer = document.getElementById('lightbox-svg-container');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxFileBadge = document.getElementById('lightbox-file-badge');
+
+    function openLightboxByKey(key) {
+      const figure = document.querySelector(`figure[data-svg-key="${key}"]`);
+      const svgContent = SVG_ILLUSTRATIONS[key] || SVG_ILLUSTRATIONS['avatar'];
+      const caption = figure ? figure.getAttribute('data-caption') : 'Hình ảnh minh họa';
+      const fileName = figure ? figure.getAttribute('data-file') : `${key}.jpg`;
+
+      lightboxSvgContainer.innerHTML = svgContent;
+      lightboxCaption.textContent = caption;
+      lightboxFileBadge.textContent = `Tệp tham chiếu: ${fileName}`;
+
+      lightboxModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !lightboxModal.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    // Xử lý gửi form ở mục 8 (không dùng alert())
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const nameVal = document.getElementById('sender-name').value.trim();
+      const emailVal = document.getElementById('sender-email').value.trim();
+
+      formFeedback.classList.remove('hidden');
+      formFeedback.innerHTML = `
+        <i class="fa-solid fa-circle-check mr-1.5"></i>
+        Đã ghi nhận lời nhắn từ <strong>${nameVal || 'bạn'}</strong> (${emailVal || 'liên hệ'}). Cảm ơn bạn đã quan tâm đến hồ sơ của <strong>Nguyễn Quốc Văn — Lớp 12C1</strong>!
+      `;
+      contactForm.reset();
+    });
+
+    renderAllIllustrations();
+  </script>
+</body>
+</html>
