@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Cá Nhân | Nguyễn Quốc Văn - Lớp 12C1</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    
+    <style>
+        /* =========================================
+           1. BIẾN MÀU SẮC & CẤU HÌNH CHUNG
+           Phong cách: Rose / Plum kết hợp Trắng Xanh
+           ========================================= */
+        :root {
+            --bg-main: #F8FAFC;           /* Trắng xanh nhạt nền chính */
+            --bg-alt: #FFFFFF;            /* Trắng tinh khôi */
+            --bg-soft-blue: #EFF6FF;      /* Xanh dương rất nhạt */
+            --bg-soft-rose: #FFF1F2;      /* Hồng phấn Rose nhạt */
+            
+            --primary-plum: #701A75;      /* Tím mận sang trọng (Plum) */
+            --primary-rose: #BE123C;      /* Đỏ hồng hiện đại (Rose) */
+            --accent-blue: #1D4ED8;       /* Xanh dương điểm nhấn */
+            --accent-teal: #0F766E;       /* Xanh ngọc dịu */
+            
+            --text-dark: #1E293B;         /* Chữ chính tối màu dễ đọc */
+            --text-muted: #475569;        /* Chữ phụ */
+            --text-light: #94A3B8;        /* Chữ mờ */
+            
+            --border-color: #E2E8F0;
+            --gradient-brand: linear-gradient(135deg, #701A75 0%, #BE123C 55%, #1D4ED8 100%);
+            --gradient-soft: linear-gradient(135deg, #FFF1F2 0%, #EFF6FF 100%);
+            
+            --shadow-sm: 0 4px 6px -1px rgba(112, 26, 117, 0.06), 0 2px 4px -2px rgba(29, 78, 216, 0.04);
+            --shadow-md: 0 10px 25px -5px rgba(112, 26, 117, 0.1), 0 8px 10px -6px rgba(29, 78, 216, 0.06);
+            --shadow-lg: 0 20px 35px -10px rgba(190, 18, 60, 0.16);
+            
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif-title {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 85px 0;
+            position: relative;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--bg-alt);
+        }
+
+        /* =========================================
+           2. THANH ĐIỀU HƯỚNG (NAVBAR)
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 74px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-badge {
+            background: var(--gradient-brand);
+            color: #fff;
+            -webkit-text-fill-color: #fff;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-rose);
+            background-color: var(--bg-soft-rose);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-plum);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           3. TIÊU ĐỀ MỤC (SECTION HEADER)
+           ========================================= */
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 50px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: var(--gradient-soft);
+            color: var(--primary-rose);
+            border: 1px solid rgba(190, 18, 60, 0.18);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2.1rem;
+            margin-bottom: 12px;
+            background: var(--gradient-brand);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* =========================================
+           4. HỆ THỐNG THẺ HÌNH ẢNH (IMAGE CARD)
+           Bo góc đẹp, chú thích bên dưới, hiệu ứng hover
+           ========================================= */
+        .photo-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(190, 18, 60, 0.35);
+        }
+
+        .photo-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: var(--gradient-soft);
+        }
+
+        .photo-wrapper.portrait-ratio {
+            aspect-ratio: 4 / 5;
+        }
+
+        .photo-wrapper.square-ratio {
+            aspect-ratio: 1 / 1;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .photo-card:hover .photo-wrapper img {
+            transform: scale(1.07);
+        }
+
+        .photo-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(6px);
+            color: var(--primary-plum);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .photo-zoom-icon {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(112, 26, 117, 0.85);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: var(--transition);
+        }
+
+        .photo-card:hover .photo-zoom-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .photo-caption {
+            padding: 16px 18px;
+            background: #FFFFFF;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 1px solid #F1F5F9;
+        }
+
+        .photo-caption h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-plum);
+            margin-bottom: 5px;
+        }
+
+        .photo-caption p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           5. MỤC 1: TRANG CHỦ (HERO SECTION)
+           ========================================= */
+        #trang-chu {
+            padding-top: 130px;
+            padding-bottom: 95px;
+      
