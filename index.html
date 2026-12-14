@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Cá Nhân | Nguyễn Quốc Văn - Lớp 12C1</title>
+<style>
+:root{--bg:#f8fafc;--w:#fff;--bs:#eff6ff;--rs:#fff1f2;--p:#701a75;--r:#be123c;--b:#1d4ed8;--t:#1e293b;--m:#475569;--bd:#e2e8f0;--g:linear-gradient(135deg,#701a75,#be123c 55%,#1d4ed8)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:99;background:rgba(255,255,255,.96);border-bottom:1px solid var(--bd)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{font-weight:800;font-size:1.1rem;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge{background:var(--g);color:#fff;-webkit-text-fill-color:#fff;font-size:.75rem;padding:3px 9px;border-radius:99px;margin-left:6px}
+.menu{display:flex;gap:6px;list-style:none}
+.menu a{font-size:.85rem;font-weight:600;color:var(--m);padding:6px 9px;border-radius:8px}
+.menu a:hover{background:var(--rs);color:var(--r)}
+.tog{display:none;font-size:1.4rem;background:none;border:none;color:var(--p);cursor:pointer}
+.hero{background:radial-gradient(circle at top right,#ffe4e6,#eff6ff 55%,#f8fafc);padding:68px 0}
+.hgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;color:var(--r);background:var(--rs);padding:5px 14px;border-radius:99px;margin-bottom:10px}
+.hero h1{font-size:2.4rem;line-height:1.2;margin:10px 0 14px}
+.hero h1 span{background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:var(--m);margin-bottom:22px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{padding:11px 22px;border-radius:12px;font-weight:600;font-size:.92rem;display:inline-block;cursor:pointer;border:none}
+.b1{background:var(--g);color:#fff}
+.b2{background:#fff;color:var(--p);border:1.5px solid rgba(112,26,117,.3)}
+.sec{padding:64px 0}
+.sec.alt{background:var(--w)}
+.head{text-align:center;max-width:660px;margin:0 auto 32px}
+.head h2{font-size:1.85rem;margin-bottom:6px;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.head p{color:var(--m);font-size:.94rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid.g2{grid-template-columns:repeat(2,1fr)}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--bd);box-shadow:0 4px 12px rgba(15,23,42,.05);transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(190,18,60,.14);border-color:rgba(190,18,60,.35)}
+.ibox{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bs)}
+.ibox.av{aspect-ratio:4/5;max-width:340px;width:100%;margin:0 auto}
+.ibox img{width:100%;height:100%;object-fit:cover;display:block;transition:.45s}
+.card:hover .ibox img{transform:scale(1.06)}
+.lbl{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);color:var(--p);font-size:.73rem;font-weight:700;padding:4px 10px;border-radius:99px}
+.cap{padding:15px 17px}
+.cap h4{color:var(--p);margin-bottom:5px;font-size:1rem}
+.cap p{color:var(--m);font-size:.88rem}
+.note{background:var(--rs);border:1px dashed rgba(190,18,60,.4);color:var(--p);padding:14px 18px;border-radius:12px;margin-bottom:22px;font-size:.9rem}
+.ban{background:var(--g);color:#fff;padding:26px;border-radius:16px;margin-bottom:24px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.ban ul{background:rgba(255,255,255,.16);padding:14px 18px;border-radius:10px;list-style:none;font-size:.88rem}
+.cbox{margin-top:26px;background:#fff;padding:26px;border-radius:16px;border:1px solid var(--bd);display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cbox form{display:flex;flex-direction:column;gap:10px}
+.cbox input,.cbox textarea{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--bd);font-family:inherit}
+.foot{background:#1e1b2e;color:#e2e8f0;text-align:center;padding:24px 16px;font-size:.88rem}
+@media(max-width:900px){.hgrid,.grid,.grid.g2,.grid.g4,.ban,.cbox{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.menu{display:none;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:#fff;padding:14px;border-bottom:1px solid var(--bd)}.menu.show{display:flex}.tog{display:block}.hgrid,.grid,.grid.g2,.grid.g4,.ban,.cbox{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var O = String.fromCharCode(60), C = String.fromCharCode(62);
+function el(t, a, h) { return O + t + (a ? ' ' + a : '') + C + (h || '') + O + '/' + t + C; }
+function sEl(t, a) { return O + t + (a ? ' ' + a : '') + C; }
+
+var U = 'https://unsplash.com';
+var Q = '?auto=format&fit=crop&w=800&q=80';
+
+var D = [
+  {id:'gioi-thieu',alt:1,tag:'2 • Giới thiệu bản thân',ti:'Giới Thiệu Bản Thân',su:'Chân dung cá nhân và những sở thích nuôi dưỡng đam mê học tập.',co:'g2',ca:[
+    {im:U+'1519085360753-af0119f7cbe7'+Q,l:'Chân dung',h:'Nguyễn Quốc Văn — Lớp 12C1',p:'Học sinh khối THPT có tinh thần kỷ luật cao, chủ động học hỏi và tích cực hợp tác nhóm. Định hướng ngành CNTT & du học Hàn Quốc.'},
+    {im:U+'1517694712202-14dd9538aa97'+Q,l:'Sở thích',h:'Đọc sách, Công nghệ & Ngoại ngữ',p:'Đam mê lập trình web cơ bản (HTML, CSS, JS), đọc sách tư duy và tự học tiếng Hàn mỗi ngày để chuẩn bị kỳ thi TOPIK.'}
+  ]},
+  {id:'hoc-van',alt:0,tag:'3 • Học vấn',ti:'Học Vấn & Góc Học Tập',su:'Trường THPT, góc học tập cá nhân và sách vở ôn luyện.',co:'',ca:[
+    {im:U+'1523050854058-8df90110c9f1'+Q,l:'Trường học',h:'Trường THPT — Lớp 12C1',p:'Nơi học tập, rèn luyện và lưu giữ kỷ niệm đẹp cùng thầy cô và tập thể lớp 12C1.'},
+    {im:U+'1497633762265-9d179a990aa6'+Q,l:'Góc học tập',h:'Góc học tập cá nhân ngăn nắp',p:'Không gian yên tĩnh phục vụ việc ôn luyện bài vở và tự học trực tuyến mỗi tối.'},
+    {im:U+'1456513080510-7bf3a84b82f8'+Q,l:'Sách vở',h:'Sách vở & Tài liệu ôn thi',p:'Hệ thống kiến thức khoa học qua từng chuyên đề ôn tập và sổ tay từ vựng tiếng Hàn.'}
+  ]},
+  {id:'thanh-tich',alt:1,tag:'4 • Thành tích',ti:'Thư Viện Thành Tích & Hoạt Động',su:'Lưu giữ giấy khen, chứng nhận và các hoạt động thực tế đã tham gia.',co:'',
+    no:'Cam kết minh bạch: Mục này chỉ trưng bày tư liệu về quá trình rèn luyện, chứng nhận và hoạt động tập thể có thật của Nguyễn Quốc Văn tại lớp 12C1.',ca:[
+    {im:U+'1567427017947-545c5f8d16ad'+Q,l:'Giấy khen',h:'Giấy khen quá trình học tập',p:'Ghi nhận sự nỗ lực duy trì nề nếp và kết quả rèn luyện tại trường THPT.'},
+    {im:U+'1589330694653-ded6df03f754'+Q,l:'Chứng nhận',h:'Chứng nhận chuyên đề kỹ năng',p:'Hoàn thành các hoạt động bồi dưỡng tin học, ngoại ngữ và kỹ năng mềm.'},
+    {im:U+'1529156069898-49953e39b3ac'+Q,l:'Hoạt động',h:'Hoạt động ngoại khóa lớp 12C1',p:'Tham gia phong trào văn hóa, thể thao, vệ sinh môi trường và sự kiện đoàn thể.'}
+  ]},
+  {id:'ky-nang',alt:0,tag:'5 • Kỹ năng',ti:'Kỹ Năng Nổi Bật',su:'Minh họa kỹ năng ngoại ngữ, tin học, giao tiếp và làm việc nhóm.',co:'g4',ca:[
+    {im:U+'1546410531-bb4caa6b424d'+Q,l:'Ngoại ngữ',h:'Tiếng Anh & Tiếng Hàn',p:'Giao tiếp tiếng Anh cơ bản và đang tích cực ôn luyện chứng chỉ tiếng Hàn TOPIK.'},
+    {im:U+'1498050108023-c5249f4df085'+Q,l:'Tin học',h:'Văn phòng & Thiết kế Web',p:'Thành thạo Word, Excel, PowerPoint và xây dựng giao diện web HTML, CSS, JS.'},
+    {im:U+'1515187029135-18ee286d515b'+Q,l:'Giao tiếp',h:'Thuyết trình & Lắng nghe',p:'Trình bày ý tưởng rõ ràng, tự tin trước tập thể và lắng nghe góp ý từ thầy cô.'},
+    {im:U+'1522071820081-009f0129c71c'+Q,l:'Làm việc nhóm',h:'Hợp tác nhóm hiệu quả',p:'Phân chia nhiệm vụ hợp lý, hỗ trợ đồng đội và đảm bảo đúng tiến độ chung.'}
+  ]},
+  {id:'du-an',alt:1,tag:'6 • Dự án cá nhân',ti:'Dự Án & Bài Tập Lớn',su:'Trưng bày các sản phẩm, bài tập lớn và dự án đã thực hiện.',co:'',ca:[
+    {im:U+'1460925895917-afdab827c52f'+Q,l:'Dự án Web',h:'Website Portfolio Cá Nhân 12C1',p:'Xây dựng trang hồ sơ năng lực trực tuyến theo phong cách Rose/Plum – Trắng Xanh.'},
+    {im:U+'1531403009284-440f080d1e12'+Q,l:'Bài tập lớn',h:'Chuyên đề Tin học ứng dụng',p:'Thiết kế báo cáo trực quan và sản phẩm thực hành nhóm về ứng dụng công nghệ số.'},
+    {im:U+'1434030216411-0b793f4b4173'+Q,l:'Sản phẩm học tập',h:'Sổ tay từ vựng tiếng Hàn sơ cấp',p:'Hệ thống hơn 500 từ vựng thông dụng, bảng chữ cái Hangul và mẫu câu giao tiếp.'}
+  ]},
+  {id:'muc-tieu',alt:0,tag:'7 • Mục tiêu tương lai',ti:'Mục Tiêu Du Học Hàn Quốc',su:'Du học Hàn Quốc, trường đại học, học bổng và định hướng nghề nghiệp.',co:'g4',
+    ba:{h:'Lộ trình Du học Hàn Quốc sau tốt nghiệp THPT',p:'Mục tiêu trọng tâm sau lớp 12C1 là đạt chứng chỉ TOPIK, giành học bổng đại học tại Hàn Quốc và theo đuổi ngành CNTT / Kinh doanh quốc tế.',st:['• 2026: Tốt nghiệp THPT & đạt TOPIK 3+','• 2027: Nhập học Đại học tại Hàn Quốc','• 2028–2029: Giữ học bổng & thực tập','• 2030: Tốt nghiệp, làm việc song ngữ']},ca:[
+    {im:U+'1538485399081-7191377e8241'+Q,l:'Du học Hàn Quốc',h:'Khám phá Hàn Quốc',p:'Trải nghiệm nền giáo dục hiện đại và giao lưu văn hóa tại xứ sở Kim Chi.'},
+    {im:U+'1541339907198-e08756dedf3f'+Q,l:'Trường Đại học',h:'Giảng đường mơ ước',p:'Hướng tới các trường đại học uy tín tại Seoul hoặc Busan đào tạo mạnh về công nghệ.'},
+    {im:U+'1523240795612-9a054b0db644'+Q,l:'Học bổng',h:'Chinh phục Học bổng',p:'Nỗ lực duy trì điểm GPA cao và ngoại ngữ để đạt học bổng 50% – 100% học phí.'},
+    {im:U+'1507679799987-c73779587ccf'+Q,l:'Định hướng',h:'Định hướng Nghề nghiệp',p:'Phát triển sự nghiệp trong lĩnh vực Công nghệ số và Hợp tác Việt – Hàn.'}
+  ]},
+  {id:'viec-lam',alt:1,tag:'8 • Tìm kiếm việc làm',ti:'Tìm Kiếm Việc Làm & Ngành Nghề',su:'Môi trường làm việc mong muốn và các lĩnh vực quan tâm.',co:'',ct:1,ca:[
+    {im:U+'1497366216548-37526070297c'+Q,l:'Môi trường làm việc',h:'Chuyên nghiệp & Sáng tạo',p:'Mong muốn làm việc trong tập thể cởi mở, tôn trọng kỷ luật và tạo điều kiện học hỏi.'},
+    {im:U+'1504384308090-c894fdcc538d'+Q,l:'Ngành Công nghệ',h:'Công nghệ thông tin & Web',p:'Quan tâm các vị trí thực tập sinh Front-end, hỗ trợ kỹ thuật và quản trị nội dung số.'},
+    {im:U+'1521737711867-e3b97375f902'+Q,l:'Ngành Ngôn ngữ',h:'Cộng tác viên Song ngữ Hàn – Việt',p:'Hướng tới công việc hỗ trợ giao tiếp, biên dịch tài liệu cơ bản khi du học.'}
+  ]}
+];
+
+var nav = [['#trang-chu','Trang chủ']].concat(D.map(function(s){return ['#'+s.id, s.tag.split('• ')[1]];})).map(function(x){return el('li','',el('a','href="'+x[0]+'"',x[1]));}).join('');
+function cardHtml(c, isAv) {
+  return el('div','class="card"',
+    el('div','class="ibox'+(isAv?' av':'')+'"', sEl('img','src="'+c.im+'" alt="'+c.h+'"') + el('span','class="lbl"',c.l)) +
+    el('div','class="cap"', el('h4','',c.h) + el('p','',c.p))
+  );
+}
+var secs = D.map(function(s){
+  var no = s.no ? el('div','class="note"',el('strong','',s.no.split(':')[0]+':')+s.no.split(':')[1]) : '';
+  var ba = s.ba ? el('div','class="ban"',el('div','',el('h3','',s.ba.h)+el('p','',s.ba.p))+el('ul','',s.ba.st.map(function(x){return el('li','',x);}).join(''))) : '';
+  var ca = s.ca.map(function(c){return cardHtml(c, false);}).join('');
+  var ct = s.ct ? el('div','class="cbox"',el('div','',el('h3','style="color:var(--p);margin-bottom:8px"','Kết nối với Nguyễn Quốc Văn')+el('p','style="color:var(--m);margin-bottom:12px"','Rất vui được nhận lời khuyên học tập, thông tin học bổng du học Hàn Quốc hoặc cơ hội cộng tác.')+el('p','',el('strong','','Họ tên:')+' Nguyễn Quốc Văn — Lớp 12C1')+el('p','',el('strong','','Email:')+' nguyenquocvan.12c1@email.com'))+el('form','id="cf"',sEl('input','type="text" placeholder="Họ và tên của bạn" required')+sEl('input','type="email" placeholder="Email liên hệ" required')+el('textarea','rows="3" placeholder="Nội dung lời nhắn..." required','')+el('button','type="submit" class="btn b1"','Gửi lời nhắn'))) : '';
+  return el('div','id="'+s.id+'" class="sec'+(s.alt?' alt':'')+'"',el('div','class="wrap"',el('div','class="head"',el('span','class="tag"',s.tag)+el('h2','',s.ti)+el('p','',s.su))+no+ba+el('div','class="grid '+s.co+'"',ca)+ct));
+}).join('');
+
+var av = cardHtml({im:U+'1507003211169-0a1dd7228f2d'+Q,l:'Lớp 12C1',h:'Nguyễn Quốc Văn — Lớp 12C1',p:'Chân dung đại diện cá nhân • Sẵn sàng bứt phá năm cuối cấp THPT.'}, true);
+
+document.getElementById('app').innerHTML =
+  el('div','class="top"',el('div','class="wrap nav"',el('a','href="#trang-chu" class="brand"','Nguyễn Quốc Văn '+el('span','class="badge"','12C1'))+el('button','class="tog" id="mb"','☰')+el('ul','class="menu" id="ml"',nav))) +
+  el('div','id="trang-chu" class="hero"',el('div','class="wrap hgrid"',el('div','',el('span','class="tag"','1 • Trang Chủ • Portfolio Cá Nhân')+el('h1','','Xin chào, mình là '+el('span','','Nguyễn Quốc Văn'))+el('p','','Học sinh lớp 12C1 năng động, ham học hỏi với niềm đam mê công nghệ thông tin, ngoại ngữ và khát vọng chinh phục học bổng du học Hàn Quốc.')+el('div','class="btns"',el('a','href="#du-an" class="btn b1"','Xem dự án cá nhân')+el('a','href="#muc-tieu" class="btn b2"','Lộ trình du học Hàn Quốc')))+av)) +
+  secs +
+  el('div','class="foot"',el('div','class="wrap"',el('p','','© 2026 Portfolio Cá Nhân '+el('strong','','Nguyễn Quốc Văn – Lớp 12C1')+'. Phong cách Rose/Plum & Trắng Xanh.')));
+
+document.getElementById('mb').onclick = function(){ document.getElementById('ml').classList.toggle('show'); };
+document.querySelectorAll('.menu a').forEach(function(a){ a.onclick = function(){ document.getElementById('ml').classList.remove('show'); }; });
+document.getElementById('cf').onsubmit = function(e){ e.preventDefault(); alert('Cảm ơn bạn đã gửi lời nhắn tới Nguyễn Quốc Văn - Lớp 12C1!'); e.target.reset(); };
+</script>
+</body>
+</html>
