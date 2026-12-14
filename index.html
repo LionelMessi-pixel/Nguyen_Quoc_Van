@@ -45,10 +45,9 @@
         section { padding: 85px 0; position: relative; }
         section:nth-child(even) { background-color: var(--bg-alt); }
 
-        /* NAVBAR */
         header {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(226, 232, 240, 0.8);
             transition: var(--transition);
@@ -57,7 +56,7 @@
         .nav-container { display: flex; justify-content: space-between; align-items: center; height: 74px; }
         .logo {
             display: flex; align-items: center; gap: 10px;
-            font-size: 1.2rem; font-weight: 700;
+            font-size: 1.15rem; font-weight: 700;
             background: var(--gradient-brand);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
@@ -66,9 +65,9 @@
             -webkit-text-fill-color: #fff; font-size: 0.78rem;
             padding: 4px 10px; border-radius: 20px; font-weight: 600;
         }
-        .nav-links { display: flex; gap: 16px; align-items: center; }
+        .nav-links { display: flex; gap: 14px; align-items: center; }
         .nav-links a {
-            font-size: 0.9rem; font-weight: 500; color: var(--text-muted);
+            font-size: 0.88rem; font-weight: 500; color: var(--text-muted);
             padding: 6px 10px; border-radius: 8px; transition: var(--transition);
         }
         .nav-links a:hover, .nav-links a.active {
@@ -79,7 +78,6 @@
             background: none; border: none; cursor: pointer;
         }
 
-        /* SECTION HEADER */
         .section-header { text-align: center; max-width: 720px; margin: 0 auto 50px; }
         .section-tag {
             display: inline-block; padding: 6px 16px; border-radius: 30px;
@@ -89,13 +87,12 @@
             margin-bottom: 12px;
         }
         .section-title {
-            font-size: 2.1rem; margin-bottom: 12px;
+            font-size: 2rem; margin-bottom: 12px;
             background: var(--gradient-brand);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .section-subtitle { color: var(--text-muted); font-size: 1rem; }
 
-        /* PHOTO CARDS */
         .photo-card {
             background: #FFFFFF; border-radius: var(--radius-lg);
             overflow: hidden; border: 1px solid var(--border-color);
@@ -139,7 +136,6 @@
         .photo-caption h4 { font-size: 1rem; font-weight: 700; color: var(--primary-plum); margin-bottom: 5px; }
         .photo-caption p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
 
-        /* 1. HERO SECTION */
         #trang-chu {
             padding-top: 130px; padding-bottom: 95px;
             background: radial-gradient(circle at top right, #FFE4E6 0%, #EFF6FF 45%, #F8FAFC 100%);
@@ -152,7 +148,7 @@
             box-shadow: var(--shadow-sm); margin-bottom: 20px;
             border: 1px solid rgba(112, 26, 117, 0.15);
         }
-        .hero-title { font-size: 2.8rem; line-height: 1.2; margin-bottom: 18px; color: var(--text-dark); }
+        .hero-title { font-size: 2.7rem; line-height: 1.2; margin-bottom: 18px; color: var(--text-dark); }
         .hero-title span {
             background: var(--gradient-brand);
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -186,7 +182,6 @@
         .hero-avatar-frame:hover::before { transform: rotate(0deg) scale(1.02); opacity: 0.32; }
         .hero-avatar-card { position: relative; z-index: 1; }
 
-        /* 2. ABOUT SECTION */
         .about-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
         .about-info-box {
             background: var(--bg-main); padding: 32px; border-radius: var(--radius-lg);
@@ -196,4 +191,7 @@
         .about-info-box p { color: var(--text-muted); margin-bottom: 18px; }
         .info-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
         .info-item {
+            background: #FFFFFF; padding: 12px 15px; border-radius: 12px;
+            border-left: 4px solid var(--primary-rose); font-size: 0.92rem;
+        }
         
