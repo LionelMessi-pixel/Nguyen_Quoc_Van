@@ -1,197 +1,210 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Cá Nhân | Nguyễn Quốc Văn - Lớp 12C1</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="https://cloudflare.com">
-    <style>
-        :root {
-            --bg-main: #F8FAFC;
-            --bg-alt: #FFFFFF;
-            --bg-soft-blue: #EFF6FF;
-            --bg-soft-rose: #FFF1F2;
-            --primary-plum: #701A75;
-            --primary-rose: #BE123C;
-            --accent-blue: #1D4ED8;
-            --text-dark: #1E293B;
-            --text-muted: #475569;
-            --border-color: #E2E8F0;
-            --gradient-brand: linear-gradient(135deg, #701A75 0%, #BE123C 55%, #1D4ED8 100%);
-            --gradient-soft: linear-gradient(135deg, #FFF1F2 0%, #EFF6FF 100%);
-            --shadow-sm: 0 4px 6px -1px rgba(112, 26, 117, 0.06), 0 2px 4px -2px rgba(29, 78, 216, 0.04);
-            --shadow-md: 0 10px 25px -5px rgba(112, 26, 117, 0.1), 0 8px 10px -6px rgba(29, 78, 216, 0.06);
-            --shadow-lg: 0 20px 35px -10px rgba(190, 18, 60, 0.16);
-            --radius-md: 14px;
-            --radius-lg: 22px;
-            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Nguyễn Quốc Văn - Lớp 12C1</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --blue-soft: #eff6ff;
+      --rose-soft: #fff1f2;
+      --plum: #701a75;
+      --rose: #be123c;
+      --blue: #1d4ed8;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --grad: linear-gradient(135deg, #701a75 0%, #be123c 55%, #1d4ed8 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 999;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 68px;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.1rem;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      background: var(--grad); color: #fff; -webkit-text-fill-color: #fff;
+      font-size: 0.75rem; padding: 3px 9px; border-radius: 99px; margin-left: 6px;
+    }
+    .menu { display: flex; gap: 10px; list-style: none; }
+    .menu a {
+      font-size: 0.88rem; font-weight: 600; color: var(--muted);
+      padding: 6px 10px; border-radius: 8px;
+    }
+    .menu a:hover { background: var(--rose-soft); color: var(--rose); }
+    .toggle { display: none; font-size: 1.4rem; background: none; border: none; color: var(--plum); cursor: pointer; }
+    section { padding: 72px 0; }
+    section:nth-child(even) { background: var(--white); }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .tag {
+      display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      color: var(--rose); background: var(--rose-soft); padding: 5px 14px; border-radius: 99px; margin-bottom: 10px;
+    }
+    .sec-head h2 {
+      font-size: 1.9rem; margin-bottom: 8px;
+      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sec-head p { color: var(--muted); font-size: 0.96rem; }
+    .hero {
+      background: radial-gradient(circle at top right, #ffe4e6 0%, #eff6ff 50%, #f8fafc 100%);
+      padding: 80px 0;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px; align-items: center; }
+    .hero h1 { font-size: 2.5rem; line-height: 1.2; margin: 14px 0; }
+    .hero h1 span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); margin-bottom: 24px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.92rem;
+      display: inline-block; cursor: pointer; border: none; transition: 0.3s;
+    }
+    .btn-main { background: var(--grad); color: #fff; box-shadow: 0 8px 20px rgba(190,18,60,0.22); }
+    .btn-main:hover { transform: translateY(-2px); }
+    .btn-sub { background: #fff; color: var(--plum); border: 1.5px solid rgba(112,26,117,0.3); }
+    .btn-sub:hover { background: var(--rose-soft); color: var(--rose); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .card {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(15,23,42,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex; flex-direction: column; cursor: pointer;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(190,18,60,0.14); border-color: rgba(190,18,60,0.35); }
+    .img-box { position: relative; aspect-ratio: 16/10; overflow: hidden; background: var(--blue-soft); }
+    .img-box.avatar-box { aspect-ratio: 4/5; max-width: 350px; margin: 0 auto; width: 100%; }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease; }
+    .card:hover .img-box img { transform: scale(1.06); }
+    .pill {
+      position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.93);
+      color: var(--plum); font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+    }
+    .cap { padding: 15px 16px; flex-grow: 1; }
+    .cap h4 { color: var(--plum); font-size: 0.98rem; margin-bottom: 4px; }
+    .cap p { color: var(--muted); font-size: 0.86rem; }
+    .info-panel {
+      background: var(--bg); padding: 26px; border-radius: 18px; border: 1px solid var(--border);
+    }
+    .info-panel h3 { color: var(--plum); margin-bottom: 12px; }
+    .info-items { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .info-box { background: #fff; padding: 10px 14px; border-radius: 10px; border-left: 4px solid var(--rose); font-size: 0.9rem; }
+    .banner {
+      background: var(--grad); color: #fff; padding: 28px; border-radius: 18px; margin-bottom: 28px;
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: center;
+    }
+    .banner ul { background: rgba(255,255,255,0.14); padding: 16px; border-radius: 12px; list-style: none; font-size: 0.9rem; }
+    .banner li { margin-bottom: 6px; }
+    .notice {
+      background: var(--rose-soft); border: 1px dashed rgba(190,18,60,0.4); color: var(--plum);
+      padding: 14px 18px; border-radius: 12px; margin-bottom: 26px; font-size: 0.92rem;
+    }
+    .contact-wrap {
+      margin-top: 36px; background: #fff; padding: 28px; border-radius: 18px;
+      border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+    }
+    .contact-wrap form { display: flex; flex-direction: column; gap: 12px; }
+    .contact-wrap input, .contact-wrap textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); font-family: inherit;
+    }
+    footer { background: #1e1b2e; color: #e2e8f0; text-align: center; padding: 28px 16px; font-size: 0.9rem; }
+    .modal {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.86); z-index: 2000;
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 16px; max-width: 760px; width: 100%; overflow: hidden; }
+    .modal-box img { width: 100%; max-height: 68vh; object-fit: contain; background: #0f172a; display: block; }
+    .modal-foot { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .banner, .contact-wrap { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .menu {
+        display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0;
+        background: #fff; padding: 16px; border-bottom: 1px solid var(--border);
+      }
+      .menu.show { display: flex; }
+      .toggle { display: block; }
+      .grid-3, .grid-4, .info-items { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; font-size: 16px; }
-        body {
-            font-family: 'Be Vietnam Pro', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-dark);
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-        .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-        section { padding: 85px 0; position: relative; }
-        section:nth-child(even) { background-color: var(--bg-alt); }
+<header>
+  <div class="container nav">
+    <a href="#trang-chu" class="brand">Nguyễn Quốc Văn <span class="badge">12C1</span></a>
+    <button class="toggle" id="menuBtn">☰</button>
+    <ul class="menu" id="menuList">
+      <li><a href="#trang-chu">Trang chủ</a></li>
+      <li><a href="#gioi-thieu">Giới thiệu</a></li>
+      <li><a href="#hoc-van">Học vấn</a></li>
+      <li><a href="#thanh-tich">Thành tích</a></li>
+      <li><a href="#ky-nang">Kỹ năng</a></li>
+      <li><a href="#du-an">Dự án</a></li>
+      <li><a href="#muc-tieu">Mục tiêu</a></li>
+      <li><a href="#viec-lam">Việc làm</a></li>
+    </ul>
+  </div>
+</header>
 
-        header {
-            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-            transition: var(--transition);
-        }
-        header.scrolled { box-shadow: var(--shadow-sm); }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 74px; }
-        .logo {
-            display: flex; align-items: center; gap: 10px;
-            font-size: 1.15rem; font-weight: 700;
-            background: var(--gradient-brand);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .logo-badge {
-            background: var(--gradient-brand); color: #fff;
-            -webkit-text-fill-color: #fff; font-size: 0.78rem;
-            padding: 4px 10px; border-radius: 20px; font-weight: 600;
-        }
-        .nav-links { display: flex; gap: 14px; align-items: center; }
-        .nav-links a {
-            font-size: 0.88rem; font-weight: 500; color: var(--text-muted);
-            padding: 6px 10px; border-radius: 8px; transition: var(--transition);
-        }
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--primary-rose); background-color: var(--bg-soft-rose);
-        }
-        .menu-toggle {
-            display: none; font-size: 1.5rem; color: var(--primary-plum);
-            background: none; border: none; cursor: pointer;
-        }
+<section id="trang-chu" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="tag">Portfolio Cá Nhân • Lớp 12C1</span>
+      <h1>Xin chào, mình là <span>Nguyễn Quốc Văn</span></h1>
+      <p>Học sinh lớp 12C1 năng động, yêu thích công nghệ thông tin, ngoại ngữ và đang nỗ lực chinh phục học bổng du học Hàn Quốc.</p>
+      <div class="btns">
+        <a href="#du-an" class="btn btn-main">Xem dự án cá nhân</a>
+        <a href="#muc-tieu" class="btn btn-sub">Mục tiêu du học</a>
+      </div>
+    </div>
+    <div class="card" onclick="showZoom(this)">
+      <div class="img-box avatar-box">
+        <img src="images/avatar.jpg" alt="Ảnh đại diện Nguyễn Quốc Văn" data-label="Ảnh Đại Diện (avatar.jpg)">
+        <span class="pill">Lớp 12C1</span>
+      </div>
+      <div class="cap">
+        <h4>Nguyễn Quốc Văn — Lớp 12C1</h4>
+        <p>Ảnh đại diện cá nhân • Sẵn sàng bứt phá năm cuối cấp THPT.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        .section-header { text-align: center; max-width: 720px; margin: 0 auto 50px; }
-        .section-tag {
-            display: inline-block; padding: 6px 16px; border-radius: 30px;
-            font-size: 0.82rem; font-weight: 600; letter-spacing: 0.5px;
-            text-transform: uppercase; background: var(--gradient-soft);
-            color: var(--primary-rose); border: 1px solid rgba(190, 18, 60, 0.18);
-            margin-bottom: 12px;
-        }
-        .section-title {
-            font-size: 2rem; margin-bottom: 12px;
-            background: var(--gradient-brand);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .section-subtitle { color: var(--text-muted); font-size: 1rem; }
-
-        .photo-card {
-            background: #FFFFFF; border-radius: var(--radius-lg);
-            overflow: hidden; border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm); transition: var(--transition);
-            display: flex; flex-direction: column; height: 100%; cursor: pointer;
-        }
-        .photo-card:hover {
-            transform: translateY(-7px); box-shadow: var(--shadow-lg);
-            border-color: rgba(190, 18, 60, 0.35);
-        }
-        .photo-wrapper {
-            position: relative; width: 100%; aspect-ratio: 16 / 10;
-            overflow: hidden; background: var(--gradient-soft);
-        }
-        .photo-wrapper.portrait-ratio { aspect-ratio: 4 / 5; }
-        .photo-wrapper img {
-            width: 100%; height: 100%; object-fit: cover; display: block;
-            transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .photo-card:hover .photo-wrapper img { transform: scale(1.07); }
-        .photo-badge {
-            position: absolute; top: 12px; left: 12px;
-            background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px);
-            color: var(--primary-plum); font-size: 0.75rem; font-weight: 600;
-            padding: 4px 12px; border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-        .photo-zoom-icon {
-            position: absolute; bottom: 12px; right: 12px;
-            width: 34px; height: 34px; border-radius: 50%;
-            background: rgba(112, 26, 117, 0.85); color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.85rem; opacity: 0; transform: scale(0.8);
-            transition: var(--transition);
-        }
-        .photo-card:hover .photo-zoom-icon { opacity: 1; transform: scale(1); }
-        .photo-caption {
-            padding: 16px 18px; background: #FFFFFF; flex-grow: 1;
-            display: flex; flex-direction: column; justify-content: space-between;
-            border-top: 1px solid #F1F5F9;
-        }
-        .photo-caption h4 { font-size: 1rem; font-weight: 700; color: var(--primary-plum); margin-bottom: 5px; }
-        .photo-caption p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
-
-        #trang-chu {
-            padding-top: 130px; padding-bottom: 95px;
-            background: radial-gradient(circle at top right, #FFE4E6 0%, #EFF6FF 45%, #F8FAFC 100%);
-        }
-        .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
-        .hero-pill {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: #FFFFFF; padding: 8px 18px; border-radius: 30px;
-            font-size: 0.88rem; font-weight: 600; color: var(--primary-plum);
-            box-shadow: var(--shadow-sm); margin-bottom: 20px;
-            border: 1px solid rgba(112, 26, 117, 0.15);
-        }
-        .hero-title { font-size: 2.7rem; line-height: 1.2; margin-bottom: 18px; color: var(--text-dark); }
-        .hero-title span {
-            background: var(--gradient-brand);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-        .hero-desc { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 30px; max-width: 580px; }
-        .hero-buttons { display: flex; flex-wrap: wrap; gap: 15px; }
-        .btn {
-            display: inline-flex; align-items: center; gap: 9px;
-            padding: 13px 26px; border-radius: 12px; font-weight: 600;
-            font-size: 0.95rem; transition: var(--transition); cursor: pointer; border: none;
-        }
-        .btn-primary {
-            background: var(--gradient-brand); color: #FFFFFF;
-            box-shadow: 0 8px 20px rgba(190, 18, 60, 0.25);
-        }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(112, 26, 117, 0.35); }
-        .btn-outline {
-            background: #FFFFFF; color: var(--primary-plum);
-            border: 1.5px solid rgba(112, 26, 117, 0.28);
-        }
-        .btn-outline:hover {
-            background: var(--bg-soft-rose); border-color: var(--primary-rose);
-            color: var(--primary-rose); transform: translateY(-3px);
-        }
-        .hero-avatar-frame { position: relative; max-width: 370px; margin: 0 auto; }
-        .hero-avatar-frame::before {
-            content: ''; position: absolute; inset: -12px; border-radius: 28px;
-            background: var(--gradient-brand); opacity: 0.22;
-            transform: rotate(-3deg); z-index: 0; transition: var(--transition);
-        }
-        .hero-avatar-frame:hover::before { transform: rotate(0deg) scale(1.02); opacity: 0.32; }
-        .hero-avatar-card { position: relative; z-index: 1; }
-
-        .about-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
-        .about-info-box {
-            background: var(--bg-main); padding: 32px; border-radius: var(--radius-lg);
-            border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);
-        }
-        .about-info-box h3 { font-size: 1.4rem; color: var(--primary-plum); margin-bottom: 15px; }
-        .about-info-box p { color: var(--text-muted); margin-bottom: 18px; }
-        .info-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
-        .info-item {
-            background: #FFFFFF; padding: 12px 15px; border-radius: 12px;
-            border-left: 4px solid var(--primary-rose); font-size: 0.92rem;
-        }
-        
+<section id="gioi-thieu">
+  <div class="container">
+    <div class="sec-head">
+      <span class="tag">01 • Giới thiệu</span>
+      <h2>Giới Thiệu Bản Thân</h2>
+      <p>Chân dung cá nhân và những sở thích nuôi dưỡng đam mê học tập mỗi ngày.</p>
+    </div>
+    <div class="grid-2">
+      <div class="info-panel">
+        <h3>Về Nguyễn Quốc Văn</h3>
+        <p>Là học sinh lớp <strong>12C1</strong>, mình luôn giữ tinh thần kỷ luật, chủ động học hỏi và tích cực trong các hoạt động nhóm. Mình yêu thích thiết kế web, đọc sách và tìm hiểu ngôn ngữ Hàn Quốc.</p>
+        <div class="info-items">
+            
